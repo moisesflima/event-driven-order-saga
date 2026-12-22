@@ -1,0 +1,69 @@
+{
+  "dashboard": {
+    "title": "Order Saga Overview",
+    "tags": ["saga", "order"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "Orders by Status",
+        "type": "stat",
+        "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "sum by (service) (jvm_memory_used_bytes{area=\"heap\"})",
+            "legendFormat": "{{service}}"
+          }
+        ]
+      },
+      {
+        "title": "Outbox Events Pending",
+        "type": "stat",
+        "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "sum by (service) (outbox_events_pending_total)",
+            "legendFormat": "{{service}}"
+          }
+        ]
+      },
+      {
+        "title": "Kafka Consumer Lag",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "kafka_consumer_group_lag",
+            "legendFormat": "{{topic}} - {{partition}}"
+          }
+        ]
+      },
+      {
+        "title": "Order Creation Rate",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "rate(http_server_requests_seconds_count{uri=\"/api/orders\",method=\"POST\"}[5m])",
+            "legendFormat": "{{service}}"
+          }
+        ]
+      },
+      {
+        "title": "Order Status Distribution",
+        "type": "piechart",
+        "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {
+            "expr": "sum by (status) (orders_by_status)",
+            "legendFormat": "{{status}}"
+          }
+        ]
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "10s"
+  }
+}
