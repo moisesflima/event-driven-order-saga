@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/order-created.json",
+  "title": "OrderCreated",
+  "description": "Event published when a new order is created",
+  "type": "object",
+  "required": ["eventId", "eventType", "eventVersion", "occurredAt", "correlationId", "aggregateId", "payload"],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this event"
+    },
+    "eventType": {
+      "type": "string",
+      "const": "OrderCreated",
+      "description": "Event type discriminator"
+    },
+    "eventVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Event schema version"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the event occurred"
+    },
+    "correlationId": {
+      "type": "string",
+      "description": "Correlation ID for tracing (same as orderId)"
+    },
+    "aggregateId": {
+      "type": "string",
+      "description": "Aggregate ID (same as orderId)"
+    },
+    "payload": {
+      "type": "object",
+      "required": ["eventType", "customerId", "items"],
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "const": "OrderCreated"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["sku", "quantity"],
+            "properties": {
+              "sku": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "eventId": "550e8400-e29b-41d4-a716-446655440000",
+      "eventType": "OrderCreated",
+      "eventVersion": 1,
+      "occurredAt": "2024-01-15T10:30:00Z",
+      "correlationId": "550e8400-e29b-41d4-a716-446655440000",
+      "aggregateId": "550e8400-e29b-41d4-a716-446655440000",
+      "payload": {
+        "eventType": "OrderCreated",
+        "customerId": "customer-123",
+        "items": [
+          { "sku": "SKU-001", "quantity": 2 },
+          { "sku": "SKU-002", "quantity": 1 }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/order-cancelled.json",
+  "title": "OrderCancelled",
+  "description": "Event published when order is cancelled",
+  "type": "object",
+  "required": ["eventId", "eventType", "eventVersion", "occurredAt", "correlationId", "aggregateId", "payload"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": { "type": "string", "const": "OrderCancelled" },
+    "eventVersion": { "type": "integer", "const": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string" },
+    "aggregateId": { "type": "string" },
+    "payload": {
+      "type": "object",
+      "required": ["eventType", "orderId", "customerId", "reason"],
+      "properties": {
+        "eventType": { "type": "string", "const": "OrderCancelled" },
+        "orderId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

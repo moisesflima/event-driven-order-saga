@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/payment-rejected.json",
+  "title": "PaymentRejected",
+  "description": "Event published when payment is rejected",
+  "type": "object",
+  "required": ["eventId", "eventType", "eventVersion", "occurredAt", "correlationId", "aggregateId", "payload"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": { "type": "string", "const": "PaymentRejected" },
+    "eventVersion": { "type": "integer", "const": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string" },
+    "aggregateId": { "type": "string" },
+    "payload": {
+      "type": "object",
+      "required": ["eventType", "orderId", "paymentId", "amount", "currency", "reason"],
+      "properties": {
+        "eventType": { "type": "string", "const": "PaymentRejected" },
+        "orderId": { "type": "string" },
+        "paymentId": { "type": "string" },
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

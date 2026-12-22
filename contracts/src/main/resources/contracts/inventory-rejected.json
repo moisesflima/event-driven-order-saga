@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/inventory-rejected.json",
+  "title": "InventoryRejected",
+  "description": "Event published when inventory reservation is rejected",
+  "type": "object",
+  "required": ["eventId", "eventType", "eventVersion", "occurredAt", "correlationId", "aggregateId", "payload"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": { "type": "string", "const": "InventoryRejected" },
+    "eventVersion": { "type": "integer", "const": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string" },
+    "aggregateId": { "type": "string" },
+    "payload": {
+      "type": "object",
+      "required": ["eventType", "orderId", "sku", "quantityRequested", "reason"],
+      "properties": {
+        "eventType": { "type": "string", "const": "InventoryRejected" },
+        "orderId": { "type": "string" },
+        "sku": { "type": "string" },
+        "quantityRequested": { "type": "integer", "minimum": 1 },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}
