@@ -20,7 +20,7 @@
 
         <!-- Spring Boot 3.3.x (stable as of 2024) -->
         <spring-boot.version>3.3.2</spring-boot.version>
-        <spring-cloud.version>2023.0.3</spring-cloud.version>
+        <spring-cloud.version>2026.0.1</spring-cloud.version>
         <spring-kafka.version>3.3.2</spring-kafka.version>
 
         <!-- Testcontainers -->
