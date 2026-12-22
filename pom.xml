@@ -31,7 +31,7 @@
         <flyway.version>10.20.1</flyway.version>
 
         <!-- Observability -->
-        <micrometer-registry-prometheus.version>1.13.4</micrometer-registry-prometheus.version>
+        <micrometer-registry-prometheus.version>1.18.1</micrometer-registry-prometheus.version>
 
         <!-- Code quality -->
         <spotbugs.version>4.8.6</spotbugs.version>
